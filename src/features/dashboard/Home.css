@@ -1,0 +1,109 @@
+.home-dashboard {
+  padding: var(--spacing-4);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.main-column, .side-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.recent-activity {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: var(--spacing-6);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.recent-activity h3 {
+  margin-top: 0;
+  font-size: var(--font-size-xl);
+  color: var(--neutral-dark);
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.date-section h4 {
+  font-size: var(--font-size-base);
+  color: var(--neutral-medium);
+  margin-bottom: var(--spacing-2);
+  margin-top: 0;
+}
+
+.task-card-small {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-3);
+  border-radius: 6px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.task-card-small:hover {
+  background-color: var(--neutral-light);
+}
+
+.task-card-small.task-completed {
+  opacity: 0.7;
+}
+
+.avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.task-details-small p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: #374151;
+}
+
+.task-details-small p:last-child {
+  color: var(--neutral-medium);
+  font-size: 0.8rem;
+}
+
+.completion-icon-small {
+  font-size: var(--font-size-2xl);
+  animation: celebrate-small 0.8s forwards;
+}
+
+@keyframes celebrate-small {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.load-more-btn {
+  display: block;
+  width: 100%;
+  margin-top: var(--spacing-4);
+  padding: var(--spacing-3);
+  background-color: var(--neutral-light);
+  color: #374151;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.load-more-btn:hover {
+  background-color: #F3F4F6;
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { supabase } from '../supabaseClient'
+import { supabase } from '../../supabaseClient'
 import { motion } from 'framer-motion'
 import { CheckCircle, Clock, FileDown, AlertCircle, Loader2, FolderCheck } from 'lucide-react'
 import './Tasks.css'

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { supabase } from '../services/supabase'
+import { supabase } from '../../supabaseClient'
 import './Auth.css'
 
 export default function Auth({ onAuthSuccess }) {

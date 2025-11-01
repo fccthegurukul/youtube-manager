@@ -1,0 +1,57 @@
+.sidebar {
+  width: 250px;
+  background-color: var(--neutral-dark);
+  color: var(--neutral-light);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+  padding: var(--spacing-6);
+  text-align: center;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  border-bottom: 1px solid #1F2937;
+}
+
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-6);
+  color: #D1D5DB;
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.sidebar-link:hover {
+  background-color: #1F2937;
+  color: #FFFFFF;
+}
+
+.sidebar-link.active {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.sidebar-link svg {
+  margin-right: var(--spacing-4);
+  font-size: var(--font-size-xl);
+}

@@ -1,0 +1,39 @@
+.dashboard-layout {
+  display: flex;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding-left: 0;
+  transition: padding-left 0.3s ease-in-out;
+}
+
+.panels-container {
+  padding: 1rem;
+}
+
+/* Desktop Styles */
+@media (min-width: 768px) {
+  .main-content {
+    padding-left: 250px;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding-left: 0;
+  }
+
+  .dashboard-layout {
+    padding-bottom: 4.5rem;
+  }
+}

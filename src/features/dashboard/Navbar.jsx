@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { supabase } from '../supabaseClient'
+import { supabase } from '../../supabaseClient'
 import './Navbar.css'
 
 export default function Navbar({ profile }) {
@@ -19,6 +19,12 @@ export default function Navbar({ profile }) {
   useEffect(() => {
     if (!menuOpen) return
 
+    function handleKeydown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
     function handleClickOutside(event) {
       if (
         dropdownRef.current &&
@@ -30,8 +36,12 @@ export default function Navbar({ profile }) {
       }
     }
 
+    window.addEventListener('keydown', handleKeydown)
     window.addEventListener('click', handleClickOutside)
-    return () => window.removeEventListener('click', handleClickOutside)
+    return () => {
+      window.removeEventListener('keydown', handleKeydown)
+      window.removeEventListener('click', handleClickOutside)
+    }
   }, [menuOpen])
 
   return (
@@ -63,6 +73,8 @@ export default function Navbar({ profile }) {
           className="hamburger-btn"
           onClick={toggleMenu}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="dropdown-menu"
           ref={hamburgerRef}
           type="button"
         >
@@ -73,15 +85,22 @@ export default function Navbar({ profile }) {
 
         {/* Dropdown menu */}
         {menuOpen && profile && (
-          <div className="dropdown-menu" ref={dropdownRef}>
-            <div className="dropdown-user-info">
+          <div
+            id="dropdown-menu"
+            className="dropdown-menu"
+            ref={dropdownRef}
+            role="menu"
+            aria-orientation="vertical"
+            aria-labelledby="user-menu-button"
+          >
+            <div className="dropdown-user-info" role="menuitem">
               <img src={profile.avatar_url} alt="avatar" className="navbar-avatar" />
               <div>
                 <div className="navbar-name">{profile.name}</div>
                 <div className={`navbar-role ${profile.role}`}>{profile.role}</div>
               </div>
             </div>
-            <button className="logout-button dropdown-logout" onClick={handleLogout}>
+            <button className="logout-button dropdown-logout" onClick={handleLogout} role="menuitem">
               Logout
             </button>
           </div>

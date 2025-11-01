@@ -1,0 +1,135 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3) var(--spacing-6);
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: auto;
+}
+
+.navbar-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: var(--font-size-xl);
+  color: var(--neutral-dark);
+  font-family: var(--font-family-sans);
+}
+
+.product-badge {
+  background-color: var(--primary-color);
+  color: var(--neutral-light);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: 9999px;
+  margin-top: var(--spacing-1);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  position: relative;
+}
+
+.user-info-desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.navbar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f3f4f6;
+}
+
+.navbar-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+
+.navbar-name {
+  font-weight: 600;
+  color: var(--neutral-dark);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.navbar-role {
+  font-size: var(--font-size-xs);
+  text-transform: capitalize;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: 9999px;
+  font-weight: 600;
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: var(--neutral-light);
+}
+
+.navbar-role.admin {
+  background-color: var(--error-color);
+  color: var(--neutral-light);
+}
+
+.navbar-role.editor {
+  background-color: var(--success-color);
+  color: var(--neutral-light);
+}
+
+.logout-button {
+  background-color: var(--error-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.logout-button:hover {
+  background-color: #dc2626;
+}
+
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1100;
+}
+
+.hamburger-btn .bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  background-color: var(--neutral-medium);
+}

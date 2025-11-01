@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import Auth from './components/Auth'
-import Dashboard from './components/Dashboard'
+import Auth from './features/auth/Auth'
+import Dashboard from './features/dashboard/Dashboard'
 import { supabase } from './supabaseClient'
 
 //
